@@ -7,7 +7,10 @@ export default {
     'build:client': () => run('build-progress', '--mode production'),
     'build:client:dev': async () => `NODE_ENV=development ${await run('build-progress', '--mode development')}`,
     'build:start': () => run(['build:client', 'start']),
-    'build:start:dev': () => run(['build:client:dev', 'start:dev']),
+    'build:start:dev': () => run([
+        'build:client:dev',
+        'start:dev',
+    ]),
     'build': () => run('build:client*'),
     'wisdom': () => run('build'),
     'watcher': () => 'nodemon -w client -w server --exec',
