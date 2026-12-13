@@ -1,10 +1,15 @@
 import path, {dirname} from 'node:path';
 import {env} from 'node:process';
 import {fileURLToPath} from 'node:url';
+import {readFileSync} from 'node:fs';
+import rspack from '@rspack/core';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const dir = './client';
+const browserslist = readFileSync(new URL('./.browserslistrc', import.meta.url), 'utf8')
+    .split('\n')
+    .filter(Boolean);
 const isDev = env.NODE_ENV === 'development';
 
 const dist = path.resolve(__dirname, 'dist');
@@ -17,7 +22,13 @@ const rules = clean([
     !isDev && {
         test: /\.js$/,
         exclude: /node_modules/,
-        loader: 'babel-loader',
+        loader: 'builtin:swc-loader',
+        options: {
+            env: {
+                targets: browserslist,
+            },
+        },
+        type: 'javascript/auto',
     }, {
         test: /\.css$/,
         use: [
@@ -43,6 +54,9 @@ export default {
     module: {
         rules,
     },
+    plugins: [
+        new rspack.ProgressPlugin(),
+    ],
 };
 
 function devtoolModuleFilenameTemplate(info) {

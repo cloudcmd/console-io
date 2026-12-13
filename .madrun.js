@@ -3,7 +3,7 @@ import {run} from 'madrun';
 export default {
     'start': () => 'node bin/console',
     'start:dev': () => 'NODE_ENV=development npm start',
-    'build-progress': () => 'webpack --progress',
+    'build-progress': () => 'rspack build',
     'build:client': () => run('build-progress', '--mode production'),
     'build:client:dev': async () => `NODE_ENV=development ${await run('build-progress', '--mode development')}`,
     'build:start': () => run(['build:client', 'start']),
