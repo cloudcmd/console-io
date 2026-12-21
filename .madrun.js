@@ -13,6 +13,7 @@ export default {
     ]),
     'build': () => run('build:client*'),
     'wisdom': () => run('build'),
+    'test:e2e': () => 'playwright test',
     'watcher': () => 'nodemon -w client -w server --exec',
     'watch:lint': async () => await run('watcher', `'npm run lint'`),
     'watch:client': () => run('build:client', '--watch'),

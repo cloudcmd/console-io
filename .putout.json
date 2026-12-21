@@ -1,5 +1,8 @@
 {
     "match": {
+        "test-e2e": {
+            "tape/jest": "off"
+        },
         "(client/console.js)": {
             "remove-console": "off"
         }

@@ -22,6 +22,7 @@
     "build:start:dev": "madrun build:start:dev",
     "build": "madrun build",
     "wisdom": "madrun wisdom",
+    "test:e2e": "madrun test:e2e",
     "watcher": "madrun watcher",
     "watch:lint": "madrun watch:lint",
     "watch:client": "madrun watch:client",
@@ -50,6 +51,7 @@
     "wraptile": "^3.0.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.63.0",
     "@rspack/cli": "^2.3.7",
     "@rspack/core": "^2.3.7",
     "clean-css-loader": "^4.2.1",

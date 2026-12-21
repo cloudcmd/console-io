@@ -54,3 +54,26 @@
 .bracket {
     color: #ff0;
 }
+
+/*
+ * jq-console draws the prompt and the block cursor itself and keeps
+ * the real input 2px wide in a zero-height container, so a tap
+ * on the prompt hits a <span>, and the soft keyboard depends on a script.
+ * On touch devices the real input lies over the prompt line, invisible,
+ * so a tap lands on it and the browser shows the keyboard on its own.
+ */
+@media (pointer: coarse) {
+    .console div:has(> :is(input, textarea)) {
+        left: 0 !important;
+        width: 100% !important;
+        height: 1.4em !important;
+        overflow: visible !important;
+    }
+    
+    .console div > :is(input, textarea) {
+        width: 100% !important;
+        height: 100% !important;
+        opacity: 0;
+        font-size: 16px;
+    }
+}
