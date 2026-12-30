@@ -1,5 +1,5 @@
 import process from 'node:process';
-import path, {dirname} from 'node:path';
+import {dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import spawnify from 'spawnify';
 import {rendy} from 'rendy';
@@ -124,8 +124,9 @@ function _konsoleFn(options, req, res, next) {
 }
 
 function staticFn(req, res) {
-    const file = path.normalize(DIR_ROOT + req.url);
-    res.sendFile(file);
+    res.sendFile(req.url, {
+        root: DIR_ROOT,
+    });
 }
 
 function execute(socket, command, cwd) {
