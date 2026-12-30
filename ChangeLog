@@ -1,3 +1,8 @@
+2026.12.30, v15.1.3
+
+fix:
+- 57931b7 console-io: static: path traversal
+
 2026.12.21, v15.1.2
 
 feature:
