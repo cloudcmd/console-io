@@ -4,6 +4,7 @@ export const open = async (page) => {
     await page.goto('/');
     
     // the server sends the path for the prompt label after the connection,
+    
     // and the prompt is redrawn: text typed before that can be lost
     await expect(page.locator('.jqconsole-prompt')).toContainText(/\/\S*> /);
 };

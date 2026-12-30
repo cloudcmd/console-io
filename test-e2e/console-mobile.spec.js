@@ -1,12 +1,24 @@
-import {devices, test, expect} from '@playwright/test';
-import {open, getPromptPoint, getTagAt} from './helper.js';
+import {
+    devices,
+    test,
+    expect,
+} from '@playwright/test';
+import {
+    open,
+    getPromptPoint,
+    getTagAt,
+} from './helper.js';
 
 test.use(devices['Pixel 7']);
 
 // Android Chrome shows the soft keyboard when a tap lands on an input.
+
 // The input of jq-console is 2px wide and hidden in a container with zero
+
 // height, so a tap on the prompt hits a <span> and the keyboard depends on
+
 // a script that calls focus(). The real input should lie over the prompt
+
 // line, while the prompt text and the block cursor are still drawn by jq-console.
 test('CNS-01: mobile: the prompt line is covered by the real input', async ({page}) => {
     await open(page);
@@ -35,7 +47,10 @@ test('CNS-02: mobile: a tap on the prompt starts on the input and focuses it', a
     
     const events = await page.evaluate(() => globalThis.__events);
     
-    expect(events).toEqual(['touchstart@INPUT', 'focus@INPUT']);
+    expect(events).toEqual([
+        'touchstart@INPUT',
+        'focus@INPUT',
+    ]);
 });
 
 test('CNS-03: mobile: text typed after a tap is shown in the prompt', async ({page}) => {

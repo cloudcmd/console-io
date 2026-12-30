@@ -1,5 +1,9 @@
 import {test, expect} from '@playwright/test';
-import {open, getPromptPoint, getTagAt} from './helper.js';
+import {
+    open,
+    getPromptPoint,
+    getTagAt,
+} from './helper.js';
 
 test('CNS-05: a command runs and the output is shown', async ({page}) => {
     await open(page);

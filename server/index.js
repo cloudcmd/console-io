@@ -1,6 +1,4 @@
 import process from 'node:process';
-import {dirname} from 'node:path';
-import {fileURLToPath} from 'node:url';
 import spawnify from 'spawnify';
 import {rendy} from 'rendy';
 import untildify from 'untildify';
@@ -11,8 +9,7 @@ import modules from '../json/modules.json' with {
 };
 import Console from './console.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = import.meta.dirname;
 const isFn = (a) => typeof a === 'function';
 const isUndefined = (a) => typeof a === 'undefined';
 const konsoleFn = currify(_konsoleFn);
